@@ -23,6 +23,20 @@ jobs:
           python-version: '3.12'
       - name: Install fixture test dependencies
         run: python3 -m pip install 'aiohttp==3.13.3' 'PyYAML==6.0.3' 'SQLAlchemy==2.0.50'
+      - name: Confirm synthetic HA HTTP configuration in laboratory
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          p = Path(os.environ['RUNNER_TEMP']) / 'solplanet-lab/solplanet-migration-lab/run.py'
+          src = p.read_text()
+          anchor = "        report('HA started (isolated)')"
+          replacement = "        http_config = self.ws({'type':'http/config'})[0]\n        if http_config.get('pending') is not None:\n            require(http_config.get('revert_at') is not None, 'Pending HTTP configuration not under trial')\n            self.ws({'type':'http/config/promote'})\n        confirmed = self.ws({'type':'http/config'})[0]\n        require(confirmed.get('pending') is None and confirmed.get('revert_at') is None,\n                'Synthetic HTTP configuration still has an automatic revert scheduled')\n        report('PASS isolated HTTP configuration confirmed')\n        report('HA started (isolated)')"
+          assert src.count(anchor) == 1
+          src = src.replace(anchor, replacement)
+          compile(src, str(p), 'exec')
+          p.write_text(src)
+          PY
       - name: Run fixture tests and full hourly Recorder migration
         run: |
           set -euo pipefail
