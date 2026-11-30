@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - solplanet-migration-lab-0.9.3.zip
+      - .github/workflows/migration-lab.yml
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,6 +18,11 @@ jobs:
           set -euo pipefail
           echo 'abcb291fc1ac5c19a1abc79039330247ea6f68348277ee0d5a37bb259b40a330  solplanet-migration-lab-0.9.3.zip' | sha256sum --check
           python3 -m zipfile -e solplanet-migration-lab-0.9.3.zip "$RUNNER_TEMP/solplanet-lab"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install fixture test dependencies
+        run: python3 -m pip install 'aiohttp==3.13.3' 'PyYAML==6.0.3' 'SQLAlchemy==2.0.50'
       - name: Run fixture tests and full hourly Recorder migration
         run: |
           set -euo pipefail
