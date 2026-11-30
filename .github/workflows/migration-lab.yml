@@ -1,0 +1,35 @@
+name: Solplanet isolated migration and rollback
+on:
+  push:
+    paths:
+      - solplanet-migration-lab-0.9.3.zip
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  migration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 230
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and extract exact lab package
+        run: |
+          set -euo pipefail
+          echo 'abcb291fc1ac5c19a1abc79039330247ea6f68348277ee0d5a37bb259b40a330  solplanet-migration-lab-0.9.3.zip' | sha256sum --check
+          python3 -m zipfile -e solplanet-migration-lab-0.9.3.zip "$RUNNER_TEMP/solplanet-lab"
+      - name: Run fixture tests and full hourly Recorder migration
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/solplanet-lab/solplanet-migration-lab"
+          python3 -m unittest -v test_lab 2>&1 | tee "$RUNNER_TEMP/fixture-result.log"
+          python3 run_lab.py --hourly 2>&1 | tee "$RUNNER_TEMP/migration-result.log"
+          grep -Fx 'LAB_RESULT=PASS_HOURLY' "$RUNNER_TEMP/migration-result.log"
+      - name: Preserve test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: solplanet-migration-result
+          path: |
+            ${{ runner.temp }}/fixture-result.log
+            ${{ runner.temp }}/migration-result.log
+          if-no-files-found: warn
