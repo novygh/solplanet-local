@@ -9,6 +9,7 @@ on:
       - .github/workflows/validate.yml
   pull_request:
   workflow_dispatch:
+  public:
 permissions:
   contents: read
 jobs:
@@ -31,6 +32,8 @@ jobs:
           persist-credentials: false
       - uses: home-assistant/actions/hassfest@master
   hacs:
+    # The official HACS action rejects private repositories.
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
