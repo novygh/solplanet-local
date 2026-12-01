@@ -35,6 +35,10 @@ Power and lifetime energy have power/energy units and state classes suitable for
 
 A persistent independent guard protects inverter and meter totals. One 0.1 kWh downward correction of the inverter total or same-day daily counter is held at the last accepted maximum; the published value can temporarily exceed raw API data by 0.1 kWh. A larger anomalous decrease isolates the affected counter. Raw data remain available in diagnostics. A daily reset is allowed on the next device date. No history is rewritten. Positive-jump protection uses a conservative nameplate bound for PV and is optional for the meter. See [technical notes](docs/TECHNICAL.md).
 
+## Optional future development
+
+A general-purpose migration wizard is an optional community contribution, not a promised feature or release requirement. The [reference migration case study and TODO](docs/MIGRATION.md) document the tested approach and its limits. Contributions are welcome.
+
 ## Support and privacy
 
 Report issues with model, HA version and redacted diagnostics. Diagnostic reports do not deliberately include the host or serial, but do include timestamps, production and grid measurements, and firmware fields. Review before sharing. Do not post tokens, full HA backups, registry files or raw device URLs. This is an independent integration, not endorsed by Solplanet. See [LICENSE](LICENSE) and [acknowledgements](docs/ACKNOWLEDGEMENTS.md).
@@ -52,5 +56,7 @@ Domyślnie falownik odpytywany jest co 10 s w dzień i przy niezerowej mocy, co 
 Drobna korekta licznika PV o 0,1 kWh nie powoduje spadku publikowanej wartości. Większy spadek izoluje licznik, nie zatrzymując prawidłowych pomiarów mocy. Wskazanie może przejściowo różnić się o 0,1 kWh od API. Reset dzienny odbywa się wraz ze zmianą daty urządzenia. Integracja nie poprawia historycznych wpisów Recorder.
 
 **Migracja:** nie usuwaj starego źródła ani nie zmieniaj Energy Dashboard bez kopii zapasowej, audytu i sprawdzenia fizycznej tożsamości pomiarów. Automatyczna migracja dowolnych instalacji nie jest udostępniona. [Procedura i ograniczenia](docs/MIGRATION.md).
+
+**Opcjonalne TODO:** uniwersalny kreator migracji pozostaje możliwym kierunkiem rozwoju społeczności, bez deklaracji terminu lub kolejnej wersji. [Opis sprawdzonego procesu i ograniczeń](docs/MIGRATION.md).
 
 **Diagnostyka:** przed publikacją usuń ewentualne dane prywatne. Nie wysyłaj kopii HA, rejestru encji ani tokenów. Dane diagnostyczne zawierają pomiary energii i znaczniki czasu, nawet jeśli adres i numer seryjny są pomijane.
