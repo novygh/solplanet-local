@@ -14,6 +14,8 @@ Unofficial, read-only local Home Assistant integration for compatible Solplanet 
 
 ## Install
 
+**[Step-by-step installation, configuration and Energy dashboard guide](docs/INSTALLATION.md#english)** · **[Pełna instrukcja po polsku](docs/INSTALLATION.md#polski)**
+
 Use Marketplace (Home Assistant 2026.11 or later): add `novygh/solplanet-local` as a custom integration repository and install. The repository must be public and published before this works. Alternatively copy `custom_components/solplanet_local` to your HA configuration directory under `custom_components/`, restart Core, then add **Solplanet Local** in Settings → Devices & services → Add integration. Enter the dongle's local IPv4 address. Match the HA timezone to the device clock.
 
 For an existing Solplanet Local installation, update in place. Do not remove and re-add the config entry or delete its `.storage/solplanet_local.*` counter files. Existing unique IDs and entity IDs are retained. For a different existing data source, do not change the Energy dashboard or delete old entities until the [migration guide](docs/MIGRATION.md) has been followed.
@@ -38,6 +40,8 @@ A persistent independent guard protects inverter and meter totals. One 0.1 kWh d
 Report issues with model, HA version and redacted diagnostics. Diagnostic reports do not deliberately include the host or serial, but do include timestamps, production and grid measurements, and firmware fields. Review before sharing. Do not post tokens, full HA backups, registry files or raw device URLs. This is an independent integration, not endorsed by Solplanet. See [LICENSE](LICENSE) and [acknowledgements](docs/ACKNOWLEDGEMENTS.md).
 
 ## Polski
+
+**[Instrukcja krok po kroku: instalacja, konfiguracja i panel Energia](docs/INSTALLATION.md#polski)**
 
 Nieoficjalna, lokalna integracja Solplanet dla Home Assistanta. Odczyt HTTP w sieci lokalnej, bez konta w chmurze, zapisu do falownika i helperów. Potwierdzony zestaw: ASW06kH-T2, M11 Ethernet, opcjonalny EASTRON SDM630 Modbus V2, HA 2026.11.3. Inne modele i firmware wymagają testów. Nie obsługujemy sterowania baterią ani aktualizacji firmware.
 
