@@ -6,4 +6,4 @@
 - Local inverter/meter polling, persistent counter protection, bounded retry, adaptive intervals, PL/EN UI and documentation.
 - Holds one-tick PV total and daily corrections without cumulative ratcheting. Isolates larger counter anomalies.
 - Stable entity identifiers and read-only migration assessment. Reference-profile production handover verified; no universal automatic migration.
-- Marketplace metadata, generic project artwork, license and public synthetic regression tests.
+- Marketplace metadata, manufacturer identification artwork from Home Assistant Brands, license and public synthetic regression tests.
