@@ -1,0 +1,13 @@
+{
+  "domain": "solplanet_local",
+  "name": "Solplanet Local",
+  "version": "1.0.0",
+  "config_flow": true,
+  "documentation": "https://github.com/novygh/solplanet-local",
+  "codeowners": [
+    "@novygh"
+  ],
+  "iot_class": "local_polling",
+  "requirements": [],
+  "issue_tracker": "https://github.com/novygh/solplanet-local/issues"
+}

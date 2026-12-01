@@ -1,0 +1,56 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Solplanet Local",
+        "data": {
+          "host": "Lokalny adres IPv4"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nie udało się zidentyfikować lub odczytać pojedynczego falownika"
+    },
+    "abort": {
+      "already_configured": "Integracja jest już skonfigurowana"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "grid_power": {
+        "name": "Moc sieciowa"
+      },
+      "grid_import_total": {
+        "name": "Import energii całkowity"
+      },
+      "grid_export_total": {
+        "name": "Eksport energii całkowity"
+      },
+      "grid_import_today": {
+        "name": "Import energii dzisiaj"
+      },
+      "grid_export_today": {
+        "name": "Eksport energii dzisiaj"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ustawienia Solplanet Local",
+        "description": "Zmiana przeładuje tylko tę integrację. Nie zmienia REST ani Recorder. Szybki interwał 10 s zalecany do automatyki PV.",
+        "data": {
+          "adaptive": "Adaptacyjne odpytywanie PV",
+          "fast_interval": "Szybki interwał PV (s)",
+          "night_interval": "Nocny interwał PV (s)",
+          "meter_enabled": "Odczyt licznika sieciowego",
+          "meter_interval": "Interwał licznika (s)",
+          "meter_max_power_w": "Maksymalna moc przyłącza (W; 0 = bez kontroli dodatnich skoków)"
+        }
+      }
+    },
+    "error": {
+      "invalid_options": "Nieprawidłowe ustawienia"
+    }
+  }
+}

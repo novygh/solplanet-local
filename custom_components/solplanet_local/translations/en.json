@@ -1,0 +1,56 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Solplanet Local",
+        "data": {
+          "host": "Local IPv4 address"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not identify or read a single inverter"
+    },
+    "abort": {
+      "already_configured": "Already configured"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "grid_power": {
+        "name": "Grid power"
+      },
+      "grid_import_total": {
+        "name": "Grid import total"
+      },
+      "grid_export_total": {
+        "name": "Grid export total"
+      },
+      "grid_import_today": {
+        "name": "Grid import today"
+      },
+      "grid_export_today": {
+        "name": "Grid export today"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Solplanet Local settings",
+        "description": "Changes reload only this integration. REST and Recorder are unaffected. A 10 s fast interval is recommended for PV automation.",
+        "data": {
+          "adaptive": "Adaptive PV polling",
+          "fast_interval": "Fast PV interval (s)",
+          "night_interval": "Night PV interval (s)",
+          "meter_enabled": "Read grid meter",
+          "meter_interval": "Meter interval (s)",
+          "meter_max_power_w": "Grid connection maximum power (W; 0 = disable positive-jump check)"
+        }
+      }
+    },
+    "error": {
+      "invalid_options": "Invalid settings"
+    }
+  }
+}
